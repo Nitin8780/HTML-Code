@@ -1,0 +1,75 @@
+/* Portfolio styles – Nitin Vishwakarma */
+:root{
+  --bg:#0e1626; --panel:#15213a; --line:#27385a; --text:#e9eef7; --muted:#a3b2cb; --accent:#f4b860; --accent-ink:#1a1204;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);height:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(14,22,38,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font:700 1.1rem var(--display);text-decoration:none}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;overflow-x:auto}
+.nav a.l{display:block;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
+.nav a.l:hover{color:var(--text);background:var(--panel)}
+
+#home{padding:88px 0 72px}
+#home h1{margin:0;font:800 clamp(3.2rem,11vw,7.5rem)/.95 var(--display);letter-spacing:-.03em}
+#home .role{margin:28px 0 0;max-width:34ch;font:500 clamp(1.25rem,2.6vw,1.6rem)/1.4 var(--display);color:var(--muted)}
+.rule{width:96px;height:6px;background:var(--accent);border-radius:3px;margin:36px 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--line)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+
+section.s{padding:72px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:24px 48px}
+.grid>h2{margin:0;font:700 1.6rem/1.2 var(--display);position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);align-self:start}
+p{margin:0 0 1em;max-width:62ch}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.box h3{margin:0 0 12px;font:700 1.05rem var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--bg)}
+.note{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+
+.proj{display:grid;grid-template-columns:240px 1fr;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.thumb{border-radius:10px;min-height:150px;background:#0a0f1b;border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:9px}
+.thumb .bar{height:10px;width:38%;background:#e5484d;border-radius:3px}
+.thumb .hero{flex:1;border-radius:6px;background:linear-gradient(120deg,#3a1218,#0a0f1b 70%)}
+.thumb .row{display:flex;gap:6px}.thumb .row i{flex:1;height:26px;border-radius:4px;background:#1c2740}
+.proj h3{margin:0 0 6px;font:700 1.3rem var(--display)}
+.tags{margin:0 0 12px;color:var(--accent);font-weight:600;font-size:.95rem}
+.proj ul{margin:0;padding-left:1.2em}.proj li{margin-bottom:4px}
+.proj.empty{border-style:dashed;background:transparent;grid-template-columns:1fr}
+.proj.empty h3{color:var(--muted)}.proj.empty p{margin:0;color:var(--muted)}
+
+.edu h3{margin:0;font:700 1.25rem var(--display)}
+.edu p{margin:4px 0 0;color:var(--muted)}
+.edu .yr{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.9rem}
+
+.links{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.links li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.links b{min-width:90px;font-weight:600;color:var(--muted)}
+.links a{font-weight:600;word-break:break-all}
+.todo{color:var(--muted);font-style:italic}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}.grid>h2{position:static}
+  .proj{grid-template-columns:1fr}
+  #home{padding:56px 0 48px}section.s{padding:52px 0}
+  .brand{font-size:1rem}
+}
+
+.nav a.l.active{color:var(--text);background:var(--panel);box-shadow:inset 0 -3px 0 var(--accent)}
